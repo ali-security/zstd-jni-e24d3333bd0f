@@ -56,7 +56,7 @@ public class ZstdDirectBufferCompressingStreamNoFinalizer implements Closeable, 
     private native long flushStream(long ctx, ByteBuffer dst, int dstOffset, int dstSize);
     private native long endStream(long ctx, ByteBuffer dst, int dstOffset, int dstSize);
 
-    public ZstdDirectBufferCompressingStreamNoFinalizer setDict(byte[] dict) {
+    public synchronized ZstdDirectBufferCompressingStreamNoFinalizer setDict(byte[] dict) {
         if (initialized) {
             throw new IllegalStateException("Change of parameter on initialized stream");
         }
@@ -68,7 +68,7 @@ public class ZstdDirectBufferCompressingStreamNoFinalizer implements Closeable, 
         return this;
     }
 
-    public ZstdDirectBufferCompressingStreamNoFinalizer setDict(ZstdDictCompress dict) {
+    public synchronized ZstdDirectBufferCompressingStreamNoFinalizer setDict(ZstdDictCompress dict) {
         if (initialized) {
             throw new IllegalStateException("Change of parameter on initialized stream");
         }
